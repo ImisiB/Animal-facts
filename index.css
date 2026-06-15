@@ -1,0 +1,119 @@
+body{
+  background-color: white;
+  font-family: "Edu NSW ACT Cursive", cursive;
+  margin: 0;
+  padding: 0;
+}
+.animal-info{
+  margin: 20px 0px;
+  padding: 5px 5px;
+}
+.head{
+  margin-bottom: 20px;
+}
+h2{
+  color: #333;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+h1{
+  color: #333;
+  text-align: center;
+  font-size: 40px;
+  margin: 0;
+  padding: 0;
+}
+p{
+  font-size: 20px;
+}
+.note{
+  color: red;
+}
+input{
+  padding: 8px;
+  width: 200px;
+  border: aqua solid 1px;
+  font-family: "Edu NSW ACT Cursive", cursive;
+  border-radius: 5px;
+  font-size: 20px;
+  background: transparent;
+}
+button{
+  padding: 15px 15px;
+  border: white solid 1px;
+  border-radius: 5px;
+  font-size: 20px;
+  background-color: rgba(16, 222, 222, 0.6);
+  cursor: pointer;
+}
+button:active{
+  background-color: rgba(16, 222, 222, 0.9);
+}
+.input-container{
+  display: flex;
+}
+.loading{
+  margin-left: 5px;
+}
+.buttonDiv{
+  height: 55px;
+}
+.body{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  height: 100vh;
+
+}
+.animalName{
+  color: black;
+  font-size: 500px;
+  background-color: red;
+}
+.tabs {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.tab-list {
+  width: 220px;                 /* fixed width for buttons column */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;             /* make the tab list scrollable */
+  max-height: 80vh;             /* avoid fixed px height; use viewport-relative */
+  padding: 8px;
+  border-right: 1px solid #e6e6e6;
+}
+.tab-btn {
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.tab-btn.active {
+  background: #007acc;
+  color: #fff;
+  border-color: #007acc;
+}
+.tab-panels {
+  flex: 1;
+  overflow: auto;
+  max-height: 80vh;
+  padding: 8px;
+}
+.tab-content {
+  display: none;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+.tab-content.active {
+  display: block;
+}
