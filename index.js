@@ -5,6 +5,7 @@ function getApi() {
   const tabPanels = document.querySelector('.tab-panels');
   const buttonDiv = document.querySelector('.buttonDiv');
 
+
   tabPanels.innerHTML = ''
   tabList.innerHTML = ''
   // clear previous
@@ -53,20 +54,20 @@ document.querySelector('.submit').addEventListener('click', () => {
       panel.innerHTML = `
         <h1>${item.name ?? 'Unknown'}</h1>
         <h2>Characteristics</h2>
-        <p>Locations: ${Array.isArray(item.locations) ? item.locations.join(', ') : (item.locations ?? 'N/A')}</p>
-        <p>Habitat: ${c.habitat ?? 'N/A'}</p>
-        <p>Diet: ${c.diet ?? 'N/A'}</p>
-        <p>Color: ${c.color ?? 'N/A'}</p>
-        <p>Favorite Food: ${c.favourite_food ?? 'N/A'}</p>
-        <p>Length: ${c.length ?? 'N/A'}</p>
-        <p>Lifespan: ${c.lifespan ?? 'N/A'}</p>
-        <p>Weight: ${c.weight ?? 'N/A'}</p>
+        <p><span class="span">Locations: </span>${Array.isArray(item.locations) ? item.locations.join(', ') : (item.locations ?? 'N/A')}</p>
+        <p><span class="span">Habitat: </span>${c.habitat ?? 'N/A'}</p>
+        <p><span class="span">Diet: </span>${c.diet ?? 'N/A'}</p>
+        <p><span class="span">Color: </span>${c.color ?? 'N/A'}</p>
+        <p><span class="span">Favorite Food: </span>${c.favourite_food ?? 'N/A'}</p>
+        <p><span class="span">Length: </span>${c.length ?? 'N/A'}</p>
+        <p><span class="span">Lifespan: </span>${c.lifespan ?? 'N/A'}</p>
+        <p><span class="span">Weight: </span>${c.weight ?? 'N/A'}</p>
         <h2>Taxonomy</h2>
-        <p>Class: ${t.class ?? 'N/A'}</p>
-        <p>Family: ${t.family ?? 'N/A'}</p>
-        <p>Order: ${t.order ?? 'N/A'}</p>
-        <p>Phylum: ${t.phylum ?? 'N/A'}</p>
-        <p>Kingdom: ${t.kingdom ?? 'N/A'}</p>
+        <p><span class="span">Class: </span>${t.class ?? 'N/A'}</p>
+        <p><span class="span">Family: </span>${t.family ?? 'N/A'}</p>
+        <p><span class="span">Order: </span>${t.order ?? 'N/A'}</p>
+        <p><span class="span">Phylum: </span>${t.phylum ?? 'N/A'}</p>
+        <p><span class="span">Kingdom: </span>${t.kingdom ?? 'N/A'}</p>
         <p class="note">Note: Where you see 'N/A', it means unavailable</p>
       `;
       tabPanels.appendChild(panel);
@@ -96,4 +97,15 @@ document.querySelector('.submit').addEventListener('click', () => {
 document.querySelector('.submit').addEventListener('click', () => {
   document.querySelector('.buttonDiv').innerHTML = '<p class="loading">Loading...</p>';
   getApi();
+});
+
+  document.querySelector('.input').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    // Prevent the default action (like submitting a form) if necessary
+    event.preventDefault(); 
+  document.querySelector('.buttonDiv').innerHTML = '<p class="loading">Loading...</p>';
+    
+    // Trigger your action here
+    getApi()
+  }
 });
